@@ -1,101 +1,119 @@
 <svg width="920" height="340" viewBox="0 0 920 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Desk Cat — a cute desktop cat that remembers your workday">
   <defs>
-    <!-- Background gradient -->
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#EEF2FF"/>
       <stop offset="0.55" stop-color="#E0E7FF"/>
       <stop offset="1" stop-color="#FBE9F3"/>
     </linearGradient>
-    <!-- Body / head shading for a soft 3D feel -->
-    <radialGradient id="fur" cx="0.38" cy="0.30" r="0.85">
-      <stop offset="0" stop-color="#6366F1"/>
-      <stop offset="0.6" stop-color="#4F46E5"/>
-      <stop offset="1" stop-color="#4338CA"/>
+    <radialGradient id="fur" cx="0.38" cy="0.28" r="0.9">
+      <stop offset="0" stop-color="#818CF8"/>
+      <stop offset="0.45" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#3730A3"/>
     </radialGradient>
-    <radialGradient id="tummy" cx="0.5" cy="0.35" r="0.8">
+    <radialGradient id="tummy" cx="0.5" cy="0.32" r="0.85">
       <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset="1" stop-color="#EEF2FF"/>
+      <stop offset="1" stop-color="#E0E7FF"/>
     </radialGradient>
     <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#4338CA"/>
       <stop offset="1" stop-color="#DB2777"/>
     </linearGradient>
-    <!-- Drop shadow for depth -->
     <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
       <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#4338CA" flood-opacity="0.22"/>
     </filter>
     <filter id="catshadow" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#3730A3" flood-opacity="0.28"/>
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#3730A3" flood-opacity="0.30"/>
     </filter>
   </defs>
 
-  <!-- Rounded card -->
   <rect x="14" y="14" width="892" height="312" rx="32" fill="url(#bg)" filter="url(#soft)"/>
   <rect x="14" y="14" width="892" height="312" rx="32" fill="none" stroke="#C7D2FE" stroke-width="2"/>
 
-  <!-- Floating sparkles + Zzz -->
-  <g fill="#A5B4FC" opacity="0.9">
-    <circle cx="300" cy="70" r="4"/>
-    <circle cx="338" cy="48" r="3"/>
-    <circle cx="250" cy="270" r="3.5"/>
+  <!-- twinkling sparkles -->
+  <g fill="#A5B4FC">
+    <circle cx="300" cy="70" r="4"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.4s" repeatCount="indefinite"/></circle>
+    <circle cx="338" cy="48" r="3"><animate attributeName="opacity" values="1;0.2;1" dur="2.0s" repeatCount="indefinite"/></circle>
+    <circle cx="250" cy="276" r="3.5"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.8s" repeatCount="indefinite"/></circle>
   </g>
-  <g fill="#F472B6" opacity="0.8">
-    <path d="M820 70 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/>
-    <path d="M872 150 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/>
+  <g fill="#F472B6">
+    <path d="M820 70 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.6s" repeatCount="indefinite"/></path>
+    <path d="M872 152 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"><animate attributeName="opacity" values="1;0.3;1" dur="2.2s" repeatCount="indefinite"/></path>
   </g>
-  <text x="300" y="120" font-family="Segoe UI, Verdana, sans-serif" font-size="26" font-weight="700" fill="#818CF8" opacity="0.7">z</text>
-  <text x="318" y="100" font-family="Segoe UI, Verdana, sans-serif" font-size="34" font-weight="700" fill="#6366F1" opacity="0.8">Z</text>
+  <!-- floating Zzz -->
+  <g>
+    <text x="300" y="120" font-family="Segoe UI, Verdana, sans-serif" font-size="26" font-weight="700" fill="#818CF8">z
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -8; 0 0" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="3s" repeatCount="indefinite"/>
+    </text>
+    <text x="318" y="100" font-family="Segoe UI, Verdana, sans-serif" font-size="34" font-weight="700" fill="#6366F1">Z
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -10; 0 0" dur="3.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;1;0.4" dur="3.4s" repeatCount="indefinite"/>
+    </text>
+  </g>
 
   <!-- ===================== THE CAT ===================== -->
   <g filter="url(#catshadow)" transform="translate(70 50)">
-    <!-- tail -->
-    <path d="M150 200 C 205 195, 215 130, 178 96" fill="none" stroke="#4F46E5" stroke-width="18" stroke-linecap="round"/>
-    <path d="M186 120 C 182 108, 178 100, 178 96" fill="none" stroke="#FBCFE8" stroke-width="18" stroke-linecap="round"/>
+    <g>
+      <!-- gentle breathing bob -->
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -3; 0 0" dur="3.2s" repeatCount="indefinite"/>
 
-    <!-- body -->
-    <ellipse cx="100" cy="180" rx="78" ry="48" fill="url(#fur)"/>
-    <ellipse cx="100" cy="190" rx="40" ry="34" fill="url(#tummy)"/>
-    <!-- paws -->
-    <ellipse cx="74" cy="216" rx="16" ry="11" fill="#4F46E5"/>
-    <ellipse cx="126" cy="216" rx="16" ry="11" fill="#4F46E5"/>
-    <g stroke="#4338CA" stroke-width="1.6" stroke-linecap="round">
-      <line x1="68" y1="214" x2="68" y2="223"/><line x1="74" y1="214" x2="74" y2="223"/>
-      <line x1="120" y1="214" x2="120" y2="223"/><line x1="126" y1="214" x2="126" y2="223"/>
-    </g>
+      <!-- tail (swishes) -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0 150 198; -11 150 198; 0 150 198; 7 150 198; 0 150 198" keyTimes="0;0.25;0.5;0.75;1" dur="2.6s" repeatCount="indefinite"/>
+        <path d="M150 198 C 205 195, 215 130, 178 96" fill="none" stroke="#4F46E5" stroke-width="18" stroke-linecap="round"/>
+        <path d="M186 120 C 182 108, 178 100, 178 96" fill="none" stroke="#FBCFE8" stroke-width="18" stroke-linecap="round"/>
+      </g>
 
-    <!-- ears -->
-    <polygon points="34,72 50,14 92,56" fill="#4F46E5"/>
-    <polygon points="166,72 150,14 108,56" fill="#4F46E5"/>
-    <polygon points="50,60 60,28 84,56" fill="#FBCFE8"/>
-    <polygon points="150,60 140,28 116,56" fill="#FBCFE8"/>
+      <!-- body -->
+      <ellipse cx="100" cy="180" rx="78" ry="48" fill="url(#fur)"/>
+      <ellipse cx="100" cy="190" rx="40" ry="34" fill="url(#tummy)"/>
+      <ellipse cx="74" cy="216" rx="16" ry="11" fill="#4F46E5"/>
+      <ellipse cx="126" cy="216" rx="16" ry="11" fill="#4F46E5"/>
+      <g stroke="#3730A3" stroke-width="1.6" stroke-linecap="round">
+        <line x1="68" y1="214" x2="68" y2="223"/><line x1="74" y1="214" x2="74" y2="223"/>
+        <line x1="120" y1="214" x2="120" y2="223"/><line x1="126" y1="214" x2="126" y2="223"/>
+      </g>
 
-    <!-- head -->
-    <ellipse cx="100" cy="92" rx="72" ry="62" fill="url(#fur)"/>
-    <ellipse cx="78" cy="64" rx="30" ry="22" fill="#6366F1" opacity="0.45"/>
+      <!-- ears -->
+      <polygon points="34,72 50,14 92,56" fill="#4F46E5"/>
+      <polygon points="166,72 150,14 108,56" fill="#4F46E5"/>
+      <polygon points="50,60 60,28 84,56" fill="#FBCFE8"/>
+      <polygon points="150,60 140,28 116,56" fill="#FBCFE8"/>
 
-    <!-- eyes (big & sparkly) -->
-    <ellipse cx="74" cy="92" rx="15" ry="18" fill="#FFFFFF"/>
-    <ellipse cx="126" cy="92" rx="15" ry="18" fill="#FFFFFF"/>
-    <ellipse cx="76" cy="95" rx="8" ry="11" fill="#312E81"/>
-    <ellipse cx="128" cy="95" rx="8" ry="11" fill="#312E81"/>
-    <circle cx="79" cy="90" r="3" fill="#FFFFFF"/>
-    <circle cx="131" cy="90" r="3" fill="#FFFFFF"/>
+      <!-- head -->
+      <ellipse cx="100" cy="92" rx="72" ry="62" fill="url(#fur)"/>
+      <ellipse cx="76" cy="62" rx="30" ry="20" fill="#A5B4FC" opacity="0.40"/>
 
-    <!-- blush -->
-    <ellipse cx="50" cy="112" rx="11" ry="7" fill="#F9A8D4"/>
-    <ellipse cx="150" cy="112" rx="11" ry="7" fill="#F9A8D4"/>
+      <!-- eyes: open + blink -->
+      <g>
+        <animate attributeName="opacity" values="1;1;1;0;1" keyTimes="0;0.9;0.93;0.96;1" dur="4s" repeatCount="indefinite"/>
+        <ellipse cx="74" cy="92" rx="15" ry="18" fill="#FFFFFF"/>
+        <ellipse cx="126" cy="92" rx="15" ry="18" fill="#FFFFFF"/>
+        <ellipse cx="76" cy="95" rx="8" ry="11" fill="#312E81"/>
+        <ellipse cx="128" cy="95" rx="8" ry="11" fill="#312E81"/>
+        <circle cx="79" cy="90" r="3" fill="#FFFFFF"/>
+        <circle cx="131" cy="90" r="3" fill="#FFFFFF"/>
+      </g>
+      <g>
+        <animate attributeName="opacity" values="0;0;0;1;0" keyTimes="0;0.9;0.93;0.96;1" dur="4s" repeatCount="indefinite"/>
+        <path d="M62 94 q12 9 24 0" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <path d="M114 94 q12 9 24 0" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+      </g>
 
-    <!-- nose + w mouth -->
-    <polygon points="93,116 107,116 100,125" fill="#F472B6"/>
-    <path d="M86 126 q7 9 14 0" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M100 126 q7 9 14 0" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+      <!-- blush / nose / mouth -->
+      <ellipse cx="50" cy="112" rx="11" ry="7" fill="#F9A8D4"/>
+      <ellipse cx="150" cy="112" rx="11" ry="7" fill="#F9A8D4"/>
+      <polygon points="93,116 107,116 100,125" fill="#F472B6"/>
+      <path d="M86 126 q7 9 14 0" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M100 126 q7 9 14 0" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
 
-    <!-- whiskers -->
-    <g stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.95">
-      <line x1="6" y1="106" x2="40" y2="110"/>
-      <line x1="6" y1="120" x2="40" y2="118"/>
-      <line x1="194" y1="106" x2="160" y2="110"/>
-      <line x1="194" y1="120" x2="160" y2="118"/>
+      <!-- whiskers -->
+      <g stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.95">
+        <line x1="6" y1="106" x2="40" y2="110"/>
+        <line x1="6" y1="120" x2="40" y2="118"/>
+        <line x1="194" y1="106" x2="160" y2="110"/>
+        <line x1="194" y1="120" x2="160" y2="118"/>
+      </g>
     </g>
   </g>
 
@@ -104,8 +122,6 @@
     <text x="0" y="0" font-family="Segoe UI, Verdana, sans-serif" font-size="76" font-weight="800" fill="url(#title)">Desk Cat</text>
     <text x="4" y="44" font-family="Segoe UI, Verdana, sans-serif" font-size="24" font-weight="600" fill="#4F46E5">A cute desktop cat that remembers your workday.</text>
     <text x="4" y="82" font-family="Segoe UI, Verdana, sans-serif" font-size="17" fill="#6D28D9" opacity="0.85">Watches quietly · writes an AI summary · emails it · deletes the logs.</text>
-
-    <!-- little chips -->
     <g font-family="Segoe UI, Verdana, sans-serif" font-size="14" font-weight="600">
       <rect x="4" y="108" width="138" height="34" rx="17" fill="#EEF2FF" stroke="#C7D2FE"/>
       <text x="22" y="130" fill="#4338CA">🐾 Desktop pet</text>

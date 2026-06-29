@@ -1,8 +1,12 @@
 <div align="center">
 
-<img src="assets/hero.svg" alt="Desk Cat — a cute desktop cat that remembers your workday" width="100%" />
+<img src="assets/hero.svg" alt="Desk Cat — a cute desktop cat that remembers your workday" width="880" />
 
 <br/>
+
+<img src="assets/typing.svg" alt="watching your active window… writing your AI daily summary… emailing it, then wiping the logs." width="680" />
+
+<br/><br/>
 
 <!-- Badges -->
 <p>
@@ -23,6 +27,7 @@
 <p><b>Your workday history lives in your inbox — not on your disk.</b></p>
 
 <a href="#-quick-start"><b>Quick Start</b></a> &nbsp;•&nbsp;
+<a href="#-see-it-in-action"><b>Demo</b></a> &nbsp;•&nbsp;
 <a href="#-what-it-does"><b>Features</b></a> &nbsp;•&nbsp;
 <a href="#-what-lands-in-your-inbox"><b>The Report</b></a> &nbsp;•&nbsp;
 <a href="#-privacy-by-design"><b>Privacy</b></a> &nbsp;•&nbsp;
@@ -43,6 +48,45 @@ Time-trackers feel like surveillance and end up as another dashboard you never o
 > **"It's a productivity tracker that you'll actually find adorable."**
 
 </div>
+
+<br/>
+
+## 👀 See it in action
+
+<div align="center">
+
+<img src="assets/pet-demo.svg" alt="Animated preview: the Desk Cat pet sitting above the Windows taskbar, blinking and flicking its tail" width="720" />
+
+<sub><i>The desktop pet sits above your taskbar — blinking, flicking its tail, and greeting you by name. Click it for the report menu; it dozes off (Zzz…) when you step away.</i></sub>
+
+</div>
+
+<br/>
+
+<table>
+<tr>
+<td width="50%" valign="top" align="center">
+
+**🟣 Watching** &nbsp;·&nbsp; **⚪ Paused**
+
+<img src="assets/tray-icon.png" alt="Desk Cat tray icon — watching" width="96" />
+&nbsp;&nbsp;&nbsp;
+<img src="assets/tray-icon-paused.png" alt="Desk Cat tray icon — paused" width="96" />
+
+<sub><i>The real tray icon, <b>drawn in code</b> (no image files). Indigo while watching, gray and asleep when paused.</i></sub>
+
+</td>
+<td width="50%" valign="top" align="center">
+
+**🐱 The mascot, in 3D**
+
+<img src="assets/character-3d.svg" alt="3D-style portrait of the Desk Cat mascot" width="190" />
+
+<sub><i>Same cat, every pixel a vector — gradients, rim light & blinking eyes.</i></sub>
+
+</td>
+</tr>
+</table>
 
 <br/>
 
@@ -97,16 +141,22 @@ One click in the tray pauses watching (the cat turns gray). Type <kbd>CATHIDE</k
 
 ## 📨 What lands in your inbox
 
-Every report is generated locally with `fpdf2` — **no image assets, every pixel drawn in code** — then emailed as a PDF:
+Every report is generated locally with `fpdf2` — **no image assets, every pixel drawn in code** — then emailed as a PDF. Here's a real one (demo data):
+
+<div align="center">
+
+<img src="assets/report-preview.png" alt="A real Desk Cat daily PDF report: header with focus ring, stat cards, hourly graph, donut chart, AI summary and coaching tips" width="640" />
+
+</div>
 
 | Section | What's inside |
 |---|---|
-| 🗂️ **Header card** | Active minutes, apps used, first & last seen |
-| 📶 **Where your time went** | Horizontal bars for your top 5 apps |
-| 📈 **Hourly timeline** | Minutes of activity for each hour of the day |
-| 🎯 **Focus score** | `0–100`, penalised by frequent app-switching |
-| 🧠 **AI summary** | 10–15 bullet points blending *what you did* + *what you wrote* |
-| 🐾 **3 coaching tips** | Specific, grounded in your real numbers — written by a cat |
+| 🗂️ **Header band** | Active minutes, focus ring, date & your name |
+| 📇 **Stat cards** | Active time · focus score · app switches · apps used |
+| 📈 **Hourly timeline** | Minutes of activity per hour (peak hour in pink) |
+| 🍩 **Where your time went** | Donut chart + ranked per-app bars |
+| 🧠 **AI summary** | 10–15 bullets blending *what you did* + *what you wrote* |
+| 🐾 **3 coaching tips** | Specific, grounded in your real numbers — from your Cat Coach |
 
 <br/>
 
@@ -146,9 +196,9 @@ Every report is generated locally with `fpdf2` — **no image assets, every pixe
    └────────┘                 └─────┬──────┘   └────────────┘
                                     │  Gmail SSL
                                     ▼
-                              ┌────────────┐
+                              ┌──────────────┐
                               │ 📬 Your inbox │
-                              └────────────┘
+                              └──────────────┘
 ```
 
 Three daemon threads + the tray on the main thread: **Watcher** (samples the active window), **Scheduler** (fires the daily job), **Desktop Pet** (its own tkinter loop so it never blocks anything), and **KeyWatch** (a `pynput` listener for notes + magic words).
@@ -250,6 +300,8 @@ All settings live in a `.env` file (copy from [`.env.example`](.env.example)):
 ---
 
 <div align="center">
+
+<img src="assets/tray-icon.png" alt="Desk Cat" width="60" />
 
 **Built with 🐍 Python, a lot of `tkinter` love, and one very sleepy cat.**
 
