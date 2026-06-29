@@ -1,0 +1,17 @@
+# Secrets — never commit
+.env
+
+# Activity data — private, auto-deleted anyway
+*.db
+reports/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# PyInstaller build output (python build_exe.py)
+build/
+dist/
+DeskCat.spec
